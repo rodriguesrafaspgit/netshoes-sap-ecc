@@ -1,0 +1,297 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>Dictionary object- ZIMPRECEBHEADER</title>
+<style type="text/css">
+  th{text-align:left}
+  .cell{
+     font-family:"Courier New", Courier, monospace;
+     color:#000;
+     font-size:12px;
+     background-color:#F2F4F7;
+  }
+  .cell td { border: thin solid #ccc; }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+  <table class="outerTable">
+    <tr>
+      <td><h2>Table: ZIMPRECEBHEADER</h2>
+  <h3>Description: Cabeçalho de recebimento (SAP x WIS)</h3></td>
+    </tr>
+    <tr>
+      <td><!--This is where our main table begins  -->
+<table class="innerTable">
+<tr>
+  <th>Row</th>
+  <th>Field name</th>
+  <th>Position</th>
+  <th>Key</th>
+  <th>Data element</th>
+  <th>Domain</th>
+  <th>Datatype</th>
+  <th>Length</th>
+  <th>Lowercase</th>
+  <th>Domain text</th>
+</tr>
+<tr class="cell">
+  <td> 1</td>
+  <td>MANDT</td>
+  <td>1</td>
+  <td>X</td>
+  <td>SYMANDT</td>
+  <td>MANDT</td>
+  <td>CLNT</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>Identificação do mandante do usuário atual</td>
+</tr>
+<tr class="cell">
+  <td> 2</td>
+  <td>ZRECEBIMENTO</td>
+  <td>2</td>
+  <td>X</td>
+  <td>VBELN</td>
+  <td>VBELN</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>Nº documento de vendas e distribuição</td>
+</tr>
+<tr class="cell">
+  <td> 3</td>
+  <td>ZNFENUM</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>J_1BNFNUM9</td>
+  <td>J_1BNFNUM9</td>
+  <td>CHAR</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>Número de documento de nove posições</td>
+</tr>
+<tr class="cell">
+  <td> 4</td>
+  <td>ZSERIES</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>J_1BSERIES</td>
+  <td>J_1BSERIES</td>
+  <td>CHAR</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>Séries</td>
+</tr>
+<tr class="cell">
+  <td> 5</td>
+  <td>ZLFDAT</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>LFDAT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>Data de remessa</td>
+</tr>
+<tr class="cell">
+  <td> 6</td>
+  <td>ZSIT</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>CHAR1</td>
+  <td>CHAR1</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Código de uma posição</td>
+</tr>
+<tr class="cell">
+  <td> 7</td>
+  <td>ZEMPRESA</td>
+  <td>7</td>
+  <td>&nbsp;</td>
+  <td>CHAR1</td>
+  <td>CHAR1</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Código de uma posição</td>
+</tr>
+<tr class="cell">
+  <td> 8</td>
+  <td>ZFORNECEDOR</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>LIFNR</td>
+  <td>LIFNR</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>Nº conta do fornecedor</td>
+</tr>
+<tr class="cell">
+  <td> 9</td>
+  <td>ZTPNOTA</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>CHAR3</td>
+  <td>CHAR3</td>
+  <td>CHAR</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>Campo de 3 bytes de comprimento</td>
+</tr>
+<tr class="cell">
+  <td>10</td>
+  <td>ZCDDEPOSITO</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>CHAR1</td>
+  <td>CHAR1</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Código de uma posição</td>
+</tr>
+<tr class="cell">
+  <td>11</td>
+  <td>ZSTATUSENVIOSAP</td>
+  <td>11</td>
+  <td>&nbsp;</td>
+  <td>CHAR1</td>
+  <td>CHAR1</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Código de uma posição</td>
+</tr>
+<tr class="cell">
+  <td>12</td>
+  <td>ZSTATUSRETORNOSAP</td>
+  <td>12</td>
+  <td>&nbsp;</td>
+  <td>CHAR1</td>
+  <td>CHAR1</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Código de uma posição</td>
+</tr>
+<tr class="cell">
+  <td>13</td>
+  <td>ZCNPJ</td>
+  <td>13</td>
+  <td>&nbsp;</td>
+  <td>STCD1</td>
+  <td>STCD1</td>
+  <td>CHAR</td>
+  <td>16</td>
+  <td>&nbsp;</td>
+  <td>CNPJ</td>
+</tr>
+<tr class="cell">
+  <td>14</td>
+  <td>ZNFE10</td>
+  <td>14</td>
+  <td>&nbsp;</td>
+  <td>FLAG</td>
+  <td>FLAG</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Flag geral</td>
+</tr>
+<tr class="cell">
+  <td>15</td>
+  <td>ZRECEB_REAL</td>
+  <td>15</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>Número do Recebimento Real</td>
+</tr>
+<tr class="cell">
+  <td>16</td>
+  <td>NOVO_POF</td>
+  <td>16</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Processo Novo POF</td>
+</tr>
+      </table>
+     </td>
+   </tr>
+<br/>
+  <table class="outerTable">
+    <tr>
+      <td><h2>Fixed Domain Values </h2>
+    </tr>
+    <tr>
+      <td><!--This is where our main table begins  -->
+<table class="innerTable">
+<tr>
+  <th>Domain Name</th>
+  <th>Value Low</th>
+  <th>Value High</th>
+  <th>Text</th>
+</tr>
+<tr class="cell">
+  <td>FLAG</td>
+  <td>X</td>
+  <td>&nbsp;</td>
+  <td>Flag instalado. Evento ocorreu.</td>
+</tr>
+<tr class="cell">
+  <td>FLAG</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>O flag não está definido</td>
+</tr>
+      </table>
+     </td>
+   </tr>
+   <tr>
+<td class="footer"></td>
+   </tr>
+</table>
+</body>
+</html>

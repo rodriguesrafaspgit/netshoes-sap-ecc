@@ -1,0 +1,273 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>Dictionary object- ZTBNFE039</title>
+<style type="text/css">
+  th{text-align:left}
+  .cell{
+     font-family:"Courier New", Courier, monospace;
+     color:#000;
+     font-size:12px;
+     background-color:#F2F4F7;
+  }
+  .cell td { border: thin solid #ccc; }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+  <table class="outerTable">
+    <tr>
+      <td><h2>Table: ZTBNFE039</h2>
+  <h3>Description: Log de Alteração de Origem de Mercadoria no Pedido</h3></td>
+    </tr>
+    <tr>
+      <td><!--This is where our main table begins  -->
+<table class="innerTable">
+<tr>
+  <th>Row</th>
+  <th>Field name</th>
+  <th>Position</th>
+  <th>Key</th>
+  <th>Data element</th>
+  <th>Domain</th>
+  <th>Datatype</th>
+  <th>Length</th>
+  <th>Lowercase</th>
+  <th>Domain text</th>
+</tr>
+<tr class="cell">
+  <td> 1</td>
+  <td>MANTD</td>
+  <td>1</td>
+  <td>X</td>
+  <td>MANDT</td>
+  <td>MANDT</td>
+  <td>CLNT</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>Mandante</td>
+</tr>
+<tr class="cell">
+  <td> 2</td>
+  <td>MATNR</td>
+  <td>2</td>
+  <td>X</td>
+  <td>MATNR</td>
+  <td>MATNR</td>
+  <td>CHAR</td>
+  <td>18</td>
+  <td>&nbsp;</td>
+  <td>Nº do material</td>
+</tr>
+<tr class="cell">
+  <td> 3</td>
+  <td>DATA</td>
+  <td>3</td>
+  <td>X</td>
+  <td>DATUM</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>Data</td>
+</tr>
+<tr class="cell">
+  <td> 4</td>
+  <td>ORI_ORIGINAL</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>J_1BMATORG</td>
+  <td>J_1BMATORG</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Origem de material</td>
+</tr>
+<tr class="cell">
+  <td> 5</td>
+  <td>ORI_NOVO</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>J_1BMATORG</td>
+  <td>J_1BMATORG</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Origem de material</td>
+</tr>
+<tr class="cell">
+  <td> 6</td>
+  <td>GUID</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>GUID_32</td>
+  <td>SYSUUID_C</td>
+  <td>CHAR</td>
+  <td>32</td>
+  <td>&nbsp;</td>
+  <td>GUID em formato 'CHAR' em maiúsculas</td>
+</tr>
+      </table>
+     </td>
+   </tr>
+<br/>
+  <table class="outerTable">
+    <tr>
+      <td><h2>Fixed Domain Values </h2>
+    </tr>
+    <tr>
+      <td><!--This is where our main table begins  -->
+<table class="innerTable">
+<tr>
+  <th>Domain Name</th>
+  <th>Value Low</th>
+  <th>Value High</th>
+  <th>Text</th>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Estrangeiro - import.direta</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>Estrang.- aquis.merc.interno</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>Nacional - exceto indicado para códigos 3, 4, 5 ou 8</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>Nacional - com quota de importação entre 40 e 70%, inclusive</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>Nacional - produção com incentivo fiscal</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>Nacional - com quota de importação abaixo ou igual a 40%</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>Estrng.- imp.dir., nen.prod.nac.semlh., res.CAMEX e gás nat.</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>7</td>
+  <td>&nbsp;</td>
+  <td>Estrng.- aquis.int., nenh.prd.nac.sem., res.CAMEX e gás nat.</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>Nacional - com quota de importação acima de 70%</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Estrangeiro - import.direta</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>Estrang.- aquis.merc.interno</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>Nacional - exceto indicado para códigos 3, 4, 5 ou 8</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>Nacional - com quota de importação entre 40 e 70%, inclusive</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>Nacional - produção com incentivo fiscal</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>Nacional - com quota de importação abaixo ou igual a 40%</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>Estrng.- imp.dir., nen.prod.nac.semlh., res.CAMEX e gás nat.</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>7</td>
+  <td>&nbsp;</td>
+  <td>Estrng.- aquis.int., nenh.prd.nac.sem., res.CAMEX e gás nat.</td>
+</tr>
+<tr class="cell">
+  <td>J_1BMATORG</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>Nacional - com quota de importação acima de 70%</td>
+</tr>
+      </table>
+     </td>
+   </tr>
+   <tr>
+<td class="footer"></td>
+   </tr>
+</table>
+</body>
+</html>
