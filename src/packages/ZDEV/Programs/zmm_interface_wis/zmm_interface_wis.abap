@@ -211,7 +211,6 @@ DATA: go_wis          TYPE REF TO zcl_interf_wis,
       wa_itens_aux    TYPE ty_item,
       gt_int          TYPE zcl_interf_wis=>zimprecebitem_t,
       gt_int_agrupa   TYPE zcl_interf_wis=>zimprecebitem_t,
-*      gt_int_aux      TYPE zcl_interf_wis=>zimprecebitem_t,
       gt_int_aux      TYPE TABLE OF ty_int_aux,
       gt_int_geral    TYPE TABLE OF ty_int_aux,
       gt_ultimo_item  TYPE TABLE OF ty_int_aux,
@@ -273,13 +272,11 @@ DATA: go_wis          TYPE REF TO zcl_interf_wis,
       wa_dif           TYPE ztbnfe011,
       imp_header       TYPE bapimeoutheader,
       imp_headerx      TYPE bapimeoutheaderx,
-*      ti_poitem         TYPE TABLE OF bapimepoitem,
       ti_pocond        TYPE TABLE OF bapimepocond,
       ti_pocondx       TYPE TABLE OF bapimepocondx,
       ti_pocond_atu    TYPE TABLE OF bapimepocond,
       ti_pocondx_atu   TYPE TABLE OF bapimepocondx,
       ti_pocond_det    TYPE TABLE OF bapimepocond,
-*      wa_poitem         TYPE bapimepoitem,
       wa_pocond        TYPE bapimepocond,
       wa_pocondx       TYPE bapimepocondx,
       wa_pocond_det    TYPE bapimepocond,
@@ -332,11 +329,7 @@ DATA: go_wis          TYPE REF TO zcl_interf_wis,
       vl_soma_atrib     TYPE ty_tot_atrib-qtd,
       vl_soma_qtd       TYPE ty_tot_atrib-qtd,
       ti_item_xml       TYPE TABLE OF ty_item_xml,
-*      ti_item_repete    TYPE TABLE OF ty_item_xml,
-*      wa_item_repete    TYPE ty_item_xml,
       wa_item_xml       TYPE ty_item_xml,
-*      ti_ean            TYPE TABLE OF ty_ean,
-*      wa_ean            TYPE ty_ean,
       wa_ztbnfe016      TYPE ztbnfe016,
       vl_nfeid(44)      TYPE c,
       vl_tabix_trava    TYPE sy-tabix,
@@ -556,7 +549,6 @@ START-OF-SELECTION.
                         FROM lips
                         WHERE vbeln = <hd>-zrecebimento.
 
-*    CLEAR wa_ztbnfe038.
     " Verificar Centro e Fornecedor se estão cadastrados na
     " tabela ZTBNFE038(" Cadastro Fornecedor x Centro - Lote)
     SELECT SINGLE * INTO wa_ztbnfe038
@@ -583,7 +575,6 @@ START-OF-SELECTION.
 *****************************************************************************************
       gt_itens_aux[] = gt_itens[].
       DELETE gt_itens_aux WHERE zrecebimento <> <hd>-zrecebimento.
-*      CLEAR: vl_volta_tela.
       LOOP AT gt_int ASSIGNING <int>.
         READ TABLE gt_itens_aux ASSIGNING <item>
                                 WITH KEY zrecebimento = <int>-zrecebimento
@@ -683,8 +674,6 @@ START-OF-SELECTION.
         READ TABLE gt_itens ASSIGNING <item>
                             WITH KEY zrecebimento = <int>-zrecebimento
                                      zmatnr       = vl_matnr.
-*                                     zitem        = <int>-zitem
-*                            BINARY SEARCH.
         IF sy-subrc = 0.
 *** 0001 - Início
           IF <int>-zmengecont NE <item>-zmenge.
@@ -694,9 +683,7 @@ START-OF-SELECTION.
           ENDIF.
 *** 0001 - Fim
 
-*       Incluir ítem para conciliação.
           PERFORM incluir_item USING <int>-zrecebimento
-*                                     <int>-zitem
                                      <item>-zitem
                                      <item>-zmenge.  "<int>-zmengecont.
         ENDIF.
@@ -747,11 +734,6 @@ START-OF-SELECTION.
         ENDIF.
       ENDIF.
     ENDIF.
-*** 0001 - Início
-*    IF gt_diff[] IS NOT INITIAL.
-*      PERFORM ajustar_ganhos.
-*    ENDIF.
-*** 0001 - Fim
 
   ENDLOOP.
 
@@ -807,8 +789,7 @@ START-OF-SELECTION.
       SELECT ebeln ebelp matnr werks lgort menge konnr ktpnr
              INTO TABLE gt_ekpo FROM ekpo
              FOR ALL ENTRIES IN gt_lips_aux
-             WHERE ebeln = gt_lips_aux-vgbel. " AND
-*            loekz = ''.
+             WHERE ebeln = gt_lips_aux-vgbel.
       SORT gt_ekpo BY ebeln ebelp.
     ENDIF.
 
@@ -840,19 +821,6 @@ START-OF-SELECTION.
 ***********************************************************************************************************
 * Trava de Pré Venda - Inicio
 ***********************************************************************************************************
-*      CLEAR: wa_xml_data, wa_ztbnfe016.
-*      READ TABLE ti_xml_data INTO wa_xml_data WITH KEY cname = 'chNFe'.
-*      vl_nfeid = wa_xml_data-cvalue.
-*
-*      SELECT SINGLE *
-*      INTO wa_ztbnfe016
-*      FROM ztbnfe016
-*      WHERE nfeid = vl_nfeid.
-*
-*      IF sy-subrc IS INITIAL AND wa_ztbnfe016-liberado IS INITIAL.
-*        DELETE gt_hd_nfe10 INDEX vl_tabix_trava.
-*        CONTINUE.
-*      ENDIF.
 ***********************************************************************************************************
 * Trava de Pré Venda - Fim
 ***********************************************************************************************************
@@ -875,8 +843,6 @@ START-OF-SELECTION.
             input  = wa_ekpo-matnr
           IMPORTING
             output = vl_matnr_forn.
-*        SPLIT vl_matnr_forn AT '-' INTO vl_split1 vl_split2 vl_split3.              " -0003
-*        CONCATENATE vl_split1 vl_split2 INTO wa_pai-matnr_forn SEPARATED BY '-'.    " -0003
         SPLIT vl_matnr_forn AT '-' INTO vl_split1 vl_split2 vl_split3 vl_split4. " +0003
         CONCATENATE vl_split1 vl_split2 vl_split3 INTO wa_pai-matnr_forn " +0003
                                                   SEPARATED BY '-'. " +0003
@@ -894,8 +860,6 @@ START-OF-SELECTION.
           output = vl_matnr_forn.
       wa_pai-stcd1      = wa_hd_nfe10-zcnpj.
       wa_pai-matnr      = <item>-zmatnr.
-*      SPLIT vl_matnr_forn AT '-' INTO vl_split1 vl_split2 vl_split3.           " -0003
-*      CONCATENATE vl_split1 vl_split2 INTO wa_pai-matnr_forn SEPARATED BY '-'. " -0003
       SPLIT vl_matnr_forn AT '-' INTO vl_split1 vl_split2 vl_split3 vl_split4. " +0003
       CONCATENATE vl_split1 vl_split2 vl_split3 INTO wa_pai-matnr_forn " +0003
                                                 SEPARATED BY '-'. " +0003
@@ -1003,7 +967,6 @@ START-OF-SELECTION.
             <log>-zrecebimento      = <hd>-zrecebimento.
             <log>-zstatusenviosap   = 'X'.
             <log>-zstatusretornosap = space.
-*          <log>-zlogerro          = text-e01.              " -0002
             <log>-zlogerro          = text-e03.             " +0002
             " Grava recebimento que não possuem contagem ou apresentaram erros na
             " consulta de separação(entrada)
@@ -1043,7 +1006,6 @@ START-OF-SELECTION.
             <log>-zrecebimento      = <hd>-zrecebimento.
             <log>-zstatusenviosap   = 'X'.
             <log>-zstatusretornosap = space.
-*            <log>-zlogerro          = text-e01.            " -0002
             <log>-zlogerro          = text-e03.             " +0002
             wa_receb_sem_cont-recebimento = <hd>-zrecebimento.
             APPEND wa_receb_sem_cont TO ti_receb_sem_cont.
@@ -1056,7 +1018,6 @@ START-OF-SELECTION.
         <log>-zrecebimento      = <hd>-zrecebimento.
         <log>-zstatusenviosap   = 'X'.
         <log>-zstatusretornosap = space.
-*        <log>-zlogerro          = text-e02.                 " -0002
         <log>-zlogerro          = text-e04.                 " +0002
         wa_receb_sem_cont-recebimento = <hd>-zrecebimento.
         APPEND wa_receb_sem_cont TO ti_receb_sem_cont.
@@ -1189,15 +1150,6 @@ START-OF-SELECTION.
     LOOP AT gt_int_aux INTO wa_int_aux.
       vl_tabix = sy-tabix.
 * Converte Material
-*      CALL FUNCTION 'CONVERSION_EXIT_MATN1_INPUT'
-*        EXPORTING
-*          input        = wa_int_aux-zmatnr
-*        IMPORTING
-*          output       = wa_int_aux-zmatnr
-*        EXCEPTIONS
-*          length_error = 1
-*          OTHERS       = 2.
-
       READ TABLE gt_hd_nfe10 INTO wa_hd_nfe10
                              WITH KEY zrecebimento = wa_int_aux-zrecebimento.
       CHECK sy-subrc IS INITIAL.
@@ -1295,38 +1247,6 @@ START-OF-SELECTION.
           TABLES
             return         = ti_return_del.
 
-*        CALL FUNCTION 'BAPI_TRANSACTION_COMMIT'                " -0002
-*          EXPORTING                                            " -0002
-*            wait = 'X'.                                        " -0002
-*        CLEAR wa_hd_nfe10.                                     " -0002
-*        READ TABLE gt_hd_nfe10 INTO wa_hd_nfe10                " -0002
-*                               WITH KEY zrecebimento = wa_recebimento-recebimento. " -0002
-* Atualiza tabela de log se deu erro no estorno                 " -0002
-*        CLEAR: wa_ztbnfe026.                                   " -0002
-*        REFRESH: ti_ztbnfe026[].                               " -0002
-*        wa_ztbnfe026-data  = sy-datum.                         " -0002
-*        wa_ztbnfe026-hora  = sy-uzeit.                         " -0002
-*        wa_ztbnfe026-vbeln = vl_delivery.                      " -0002
-*        LOOP AT ti_return_del INTO wa_return_del WHERE type = 'E'.       " -0002
-*          IF wa_return_del-id EQ 'VL' AND wa_return_del-number EQ '302'. " -0002
-*            CONTINUE.                                          " -0002
-*          ENDIF.                                               " -0002
-*          wa_ztbnfe026-itm_msg    = wa_ztbnfe026-itm_msg + 1.  " -0002
-*          wa_ztbnfe026-id         = wa_return_del-id.          " -0002
-*          wa_ztbnfe026-znumber    = wa_return_del-number.      " -0002
-*          wa_ztbnfe026-message_v1 = wa_return_del-message_v1.  " -0002
-*          wa_ztbnfe026-message_v2 = wa_return_del-message_v2.  " -0002
-*          wa_ztbnfe026-message_v3 = wa_return_del-message_v3.  " -0002
-*          wa_ztbnfe026-message_v4 = wa_return_del-message_v4.  " -0002
-*          APPEND wa_ztbnfe026 TO ti_ztbnfe026.                 " -0002
-*        ENDLOOP.                                               " -0002
-*
-*        IF ti_ztbnfe026[] IS NOT INITIAL.                      " -0002
-*          MODIFY ztbnfe026 FROM TABLE ti_ztbnfe026.            " -0002
-*          DELETE gt_recebimento INDEX vl_tabix.                " -0002
-*          CONTINUE.                                            " -0002
-*        ENDIF.                                                 " -0002
-
         CLEAR wa_hd_nfe10.
         READ TABLE gt_hd_nfe10 INTO wa_hd_nfe10
                                WITH KEY zrecebimento = wa_recebimento-recebimento.
@@ -1372,9 +1292,6 @@ START-OF-SELECTION.
       gt_ultimo_item[] = gt_int_aux[].
 
 * Verifica se é nota de importação
-*      CLEAR: vl_bsart,
-*             vl_lifnr.
-
       " Busca recebimento
       READ TABLE gt_lips INTO wa_lips
                          WITH KEY vbeln = wa_recebimento-receb_real.
@@ -1383,7 +1300,6 @@ START-OF-SELECTION.
       SELECT SINGLE bsart lifnr INTO (vl_bsart, vl_lifnr)
                                 FROM ekko
                                 WHERE ebeln = wa_lips-vgbel.
-*      CLEAR wa_lips.
       IF vl_bsart = 'ZMP'.
 ******************************************************************************************
 * Processo de importação - Inicio
@@ -1450,8 +1366,6 @@ START-OF-SELECTION.
 ******************************************************************************************
           IF wa_tot_pai-total_orig = wa_tot_pai-total_ret.
 * Le tabela LIPS para saber Pedido e Item
-*          READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_int_aux-zrecebimento
-*                                                   matnr = wa_int_aux-zmatnr BINARY SEARCH.
             READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-receb_real
                                                      matnr = wa_int_aux-zmatnr BINARY SEARCH.
             CHECK sy-subrc IS INITIAL.
@@ -1602,8 +1516,6 @@ START-OF-SELECTION.
           IF wa_tot_pai-total_orig > wa_tot_pai-total_ret.
             CLEAR wa_dif.
 * Le tabela LIPS para saber Pedido e Item
-*          READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_int_aux-zrecebimento
-*                                                   matnr = wa_int_aux-zmatnr BINARY SEARCH.
             READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-receb_real
                                                      matnr = wa_int_aux-zmatnr BINARY SEARCH.
             CHECK sy-subrc IS INITIAL.
@@ -1963,9 +1875,6 @@ START-OF-SELECTION.
 
           CHECK sy-subrc IS INITIAL.
           IF wa_tot_pai-total_ret IS NOT INITIAL. "AND
-*           ( wa_tot_pai-total_orig = wa_tot_pai-total_ret OR
-*            wa_tot_pai-total_orig < wa_tot_pai-total_ret ).
-*          wa_excluir-zrecebimento = <item>-zrecebimento.
             CLEAR wa_lips.
             READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-receb_real
                                                      matnr = <item>-zmatnr BINARY SEARCH.
@@ -2135,53 +2044,6 @@ START-OF-SELECTION.
             poitemx       = ti_poitemx
             pocond        = ti_pocond
             pocondx       = ti_pocondx.
-
-*        READ TABLE ti_return INTO wa_return WITH KEY type = 'E'.                 " -0002
-*        IF sy-subrc IS NOT INITIAL.                                              " -0002
-*          CALL FUNCTION 'BAPI_TRANSACTION_COMMIT'                                " -0002
-*            EXPORTING                                                            " -0002
-*              wait = 'X'.                                                        " -0002
-*
-** Executa BAPI para atualizar Desconto e Frete se necessario                     " -0002
-*          CHECK ti_pocond_atu[] IS NOT INITIAL.                                  " -0002
-*
-*          REFRESH ti_return[].                                                   " -0002
-*
-*          CLEAR: wa_poheader,                                                    " -0002
-*                 wa_poheaderx,                                                   " -0002
-*                 vl_unsez.                                                       " -0002
-*
-*          SELECT SINGLE unsez                                                    " -0002
-*          INTO vl_unsez                                                          " -0002
-*          FROM ekko                                                              " -0002
-*          WHERE ebeln = vl_purchaseorder.                                        " -0002
-*
-*          IF vl_unsez IS INITIAL.                                                " -0002
-*            vl_unsez = 'X'.                                                      " -0002
-*          ELSE.                                                                  " -0002
-*            CLEAR vl_unsez.                                                      " -0002
-*          ENDIF.                                                                 " -0002
-*
-*          wa_poheader-our_ref  = vl_unsez.                                       " -0002
-*          wa_poheaderx-our_ref = 'X'.                                            " -0002
-*
-*          CALL FUNCTION 'BAPI_PO_CHANGE'                                         " -0002
-*            EXPORTING                                                            " -0002
-*              purchaseorder = vl_purchaseorder                                   " -0002
-*              poheader      = wa_poheader                                        " -0002
-*              poheaderx     = wa_poheaderx                                       " -0002
-*            TABLES                                                               " -0002
-*              return        = ti_return                                          " -0002
-*              pocond        = ti_pocond_atu                                      " -0002
-*              pocondx       = ti_pocondx_atu.                                    " -0002
-*
-*          READ TABLE ti_return INTO wa_return WITH KEY type = 'E'.               " -0002
-*          IF sy-subrc IS NOT INITIAL.                                            " -0002
-*            CALL FUNCTION 'BAPI_TRANSACTION_COMMIT'                              " -0002
-*              EXPORTING                                                          " -0002
-*                wait = 'X'.                                                      " -0002
-*          ENDIF.                                                                 " -0002
-*        ENDIF.                                                                   " -0002
 
         IF ti_return[] IS INITIAL.                          " +0002
           " Grava dados do Pedido de compra                 " +0002
@@ -2529,7 +2391,6 @@ FORM atualiza_zimprecebitem .
          dval       = wa_int-dval
          dt_addrow  = wa_int-dt_addrow
     WHERE zrecebimento = wa_int-zrecebimento AND
-*          zitem        = wa_int-zitem        AND
           zmatnr       = wa_int-zmatnr       AND
           nlote        = wa_int-nlote.
 
@@ -2546,7 +2407,6 @@ FORM atualiza_zimprecebitem .
     READ TABLE gt_pai INTO wa_pai WITH KEY stcd1 = <hd>-zcnpj
                                            matnr = vl_matnr.
     IF sy-subrc IS NOT INITIAL.
-*      CLEAR: wa_pai, vl_matnr_forn, vl_split1, vl_split2, vl_split3. " -0003
       CLEAR: wa_pai, vl_matnr_forn, vl_split1, vl_split2, vl_split3, vl_split4. " +0003
       wa_pai-stcd1      = <hd>-zcnpj.
       wa_pai-matnr      = vl_matnr.
@@ -2555,8 +2415,6 @@ FORM atualiza_zimprecebitem .
           input  = vl_matnr
         IMPORTING
           output = vl_matnr_forn.
-*      SPLIT vl_matnr_forn AT '-' INTO vl_split1 vl_split2 vl_split3.           " -0003
-*      CONCATENATE vl_split1 vl_split2 INTO wa_pai-matnr_forn SEPARATED BY '-'. " -0003
       SPLIT vl_matnr_forn AT '-' INTO vl_split1 vl_split2 vl_split3 vl_split4. " +0003
       CONCATENATE vl_split1 vl_split2 vl_split3 INTO wa_pai-matnr_forn " +0003
                                                      SEPARATED BY '-'. " +0003
@@ -2580,7 +2438,6 @@ FORM item_mais .
 ******************************************************************************************
 * Tratamento para Itens que vieram a mais - Inicio
 ******************************************************************************************
-*  REFRESH: ti_return[], ti_poitem[], ti_pocond[].
   CLEAR: wa_return, wa_poitem, wa_pocond, vl_ebelp.
 
   SORT: gt_ekpo      BY ebeln ASCENDING ebelp DESCENDING,
@@ -2832,7 +2689,6 @@ FORM item_mais .
 * Quando o material não consta no pedido, entao procurar dentro do pedido um material do mesmo pai para pegar o valores e replicar
       ELSE.
 * Leitura na LIPS para selecionar Numero do pedido
-*        READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-recebimento.
         READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-receb_real.
         CHECK sy-subrc IS INITIAL.
 * Le primeiro item na tabela EKPO que ja vai estar ordenada pelo maior item, para saber qual o proximo que sera adicionado
@@ -3055,10 +2911,6 @@ FORM item_mais .
     IF wa_tot_pai-total_orig > wa_tot_pai-total_ret.
       CHECK wa_tot_atrib-qtd < wa_tot_pai-total_orig.
 * Exclui item para saber quando chegar no ultimo item de um determinado pai
-*      READ TABLE gt_ultimo_item INTO wa_ultimo_item WITH KEY matnr_forn = wa_pai-matnr_forn.
-*      IF sy-subrc IS INITIAL.
-*        DELETE gt_ultimo_item INDEX sy-tabix.
-*      ENDIF.
 
       READ TABLE gt_ekpo INTO wa_ekpo WITH KEY matnr = wa_item_mais-zmatnr.
 * Material já consta no pedido, atualiza Quantidade, PBXX, RB00 e ZDSP com base em algum item que ja tenha sido enviado e esteja com as
@@ -3148,7 +3000,6 @@ FORM item_mais .
         REFRESH: et_conditions[], return[].
 
 * Monta tabela de inclusão para o PI
-*        wa_incluir-zrecebimento = wa_recebimento-recebimento.
         wa_incluir-zrecebimento = wa_recebimento-receb_real.
         wa_incluir-matnr_forn   = vl_matnr_forn.
         wa_incluir-qtd_pedido   = vl_menge.
@@ -3294,7 +3145,6 @@ FORM item_mais .
 * Quando o material não consta no pedido, entao procurar dentro do pedido um material do mesmo pai para pegar o valores e replicar
       ELSE.
 * Leitura na LIPS para selecionar Numero do pedido
-*        READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-recebimento.
         READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-receb_real.
         CHECK sy-subrc IS INITIAL.
 * Le primeiro item na tabela EKPO que ja vai estar ordenada pelo maior item, para saber qual o proximo que sera adicionado
@@ -3618,7 +3468,6 @@ FORM item_mais .
           REFRESH: et_conditions[], return[].
 
 * Monta tabela de inclusão para o PI
-*          wa_incluir-zrecebimento = wa_recebimento-recebimento.
           wa_incluir-zrecebimento = wa_recebimento-receb_real.
           wa_incluir-matnr_forn   = vl_matnr_forn.
           wa_incluir-qtd_pedido   = vl_menge.
@@ -3765,7 +3614,6 @@ FORM item_mais .
 * Quando o material não consta no pedido, entao procurar dentro do pedido um material do mesmo pai para pegar o valores e replicar
         ELSE.
 * Leitura na LIPS para selecionar Numero do pedido
-*          READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-recebimento.
           READ TABLE gt_lips INTO wa_lips WITH KEY vbeln = wa_recebimento-receb_real.
           CHECK sy-subrc IS INITIAL.
 * Le primeiro item na tabela EKPO que ja vai estar ordenada pelo maior item, para saber qual o proximo que sera adicionado
@@ -3825,7 +3673,6 @@ FORM item_mais .
           vl_purchaseorder = wa_ekpo_base-ebeln.
 
 * Monta tabela de inclusão para o PI
-*          wa_incluir-zrecebimento = wa_recebimento-recebimento.
           wa_incluir-zrecebimento = wa_recebimento-receb_real.
           wa_incluir-matnr_forn   = vl_matnr_forn.
           wa_incluir-qtd_pedido   = wa_item_mais-zmenge.
@@ -4421,7 +4268,6 @@ FORM processo_lote .
         IF vl_xchpf IS NOT INITIAL.
           wa_dif-lote_falta = vl_lote_faltante.
         ENDIF.
-*        APPEND wa_dif TO ti_dif.
         COLLECT wa_dif INTO ti_dif.
 
         wa_incluir_lote-qtd_wis = wa_dif-menge.
@@ -4468,7 +4314,6 @@ FORM processo_lote .
         IF vl_xchpf IS NOT INITIAL.
           wa_dif-lote_falta = vl_lote_faltante.
         ENDIF.
-*        APPEND wa_dif TO ti_dif.
         COLLECT wa_dif INTO ti_dif.
         CLEAR wa_dif.
       ENDIF.
@@ -4874,7 +4719,6 @@ FORM enviar_informacoes_pof.
     ENDSELECT.
 
     wa_ztbmm154-stcd1  = <hd>-zcnpj.
-*    wa_ztbmm154-eindt  = <hd>-zlfdat.
     wa_ztbmm154-eindt  = sy-datum.
     wa_ztbmm154-uzeit  = sy-uzeit.
     wa_ztbmm154-nfenum = <hd>-znfenum.
